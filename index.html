@@ -426,7 +426,8 @@ html.rv-lock,html.rv-lock body{overflow:hidden}
 .hero-enter .hero2 p{animation:rv-rise 1s cubic-bezier(.2,.7,.2,1) .34s backwards}
 .hero-enter .hero2 .btn{animation:rv-rise 1s cubic-bezier(.2,.7,.2,1) .46s backwards}
 @media(max-width:700px){.rv-heroimg:after{inset:10px}.rv-label{font-size:26px}}
-@media(max-width:700px){.hero2{min-height:58vh;align-items:center;padding:28px 24px}}
+.hero2 .hero-cta{margin:0;max-width:none;width:auto}
+@media(max-width:700px){.hero2{min-height:66vh;align-items:stretch;padding:34px 24px 32px}.hero2>div{display:flex;flex-direction:column;margin:0;max-width:none}.hero2 .hero-cta{margin-top:auto;padding-top:26px}.hero2 p{margin-bottom:0}}
 @media(prefers-reduced-motion:reduce){#reveal{display:none}}
 </style>
 <noscript><style>#reveal{display:none}</style></noscript>
@@ -468,7 +469,7 @@ function nav(){let t=location.hash.slice(1)||'home';
   ({home,events:eventsPage,gallery:galleryPage,clubs:clubsPage}[t]||home)();
   if(t!=='clubs')window.scrollTo(0,0)}
 function clubsPage(){home();let n=0;const wait=setInterval(()=>{const el=document.getElementById('affiliated-clubs');if(el||++n>40){clearInterval(wait);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}},50)}
-function home(){$('#app').innerHTML=`<div class="bleed"><div class="hero2"><div><h1 class="hero-name"><span>Gauteng Ekurhuleni</span> <span>Tennis Association</span></h1><h2 class="hero-tagline">Where the love of tennis brings us together.</h2><p>Discover the courts, follow club events and find your tennis community across the district.</p><a class="btn sun" href="#events">Explore events</a> <a class="btn alt" href="#clubs">Affiliated clubs</a></div></div></div>
+function home(){$('#app').innerHTML=`<div class="bleed"><div class="hero2"><div><h1 class="hero-name"><span>Gauteng Ekurhuleni</span> <span>Tennis Association</span></h1><h2 class="hero-tagline">Where the love of tennis brings us together.</h2><p>Discover the courts, follow club events and find your tennis community across the district.</p><div class="hero-cta"><a class="btn sun" href="#events">Explore events</a> <a class="btn alt" href="#clubs">Affiliated clubs</a></div></div></div></div>
 <div class="strip"><div><b>16 tennis courts</b><span class="mut">A place to play, compete and connect.</span></div><div><b>Club events & tournaments</b><span class="mut">Stay up to date with what is happening.</span></div></div><section class="card" id="fc" aria-live="polite" aria-label="Local weather forecast" style="margin:22px 0"></section><h2>The courts</h2><div class="grid"><div class="pc a"><div><h3>Open skies</h3><p>Hard courts framed by trees and a view over the grounds.</p></div></div><div class="pc b"><div><h3>Sunset sessions</h3><p>Play into the evening under the lights.</p></div></div><div class="pc c"><div><h3>Made for every player</h3><p>From social games to competitive tennis.</p></div></div></div>
 <section class="geta-home-events">${eventLoadNotice()}<div class="row" style="align-items:end;justify-content:space-between"><div><h2>Upcoming events & tournaments</h2></div><a class="text-link" href="#events">View all events</a></div>${(events||[]).filter(e=>!e.date||e.date>=todayStr()).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(0,3).map(e=>`<article class="geta-home-event"><div class="event-date">${e.date?new Date(e.date+'T12:00').toLocaleDateString('en-ZA',{day:'numeric',month:'short'}):'Soon'}</div><div><b>${esc(e.title)}</b><div class="mut">${esc(e.type||'GETA event')}${e.time?' · '+esc(e.time):''}</div><p>${esc(e.description||'More details coming soon.')}</p></div></article>`).join('')||'<p class="mut">New tournaments and club events will appear here as they are announced.</p>'}</section>
 `;loadForecast();getaDistrictHub()}
